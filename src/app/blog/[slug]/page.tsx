@@ -27,11 +27,10 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
-// TODO: [OWNER INPUT NEEDED] Replace these placeholders with the verified author details before publishing.
 const TARTEEL_VS_TAJWEED_AUTHOR = {
-  name: '[OWNER INPUT NEEDED: Author Name]',
-  qualification: '[OWNER INPUT NEEDED: Qualification / Ijazah]',
-  bio: '[OWNER INPUT NEEDED: Short 1-2 sentence author bio and teaching background]',
+  name: 'Qari Muhammad Imran',
+  qualification: 'Certified Qari & Islamic Scholar',
+  bio: 'Qari Muhammad Imran is a certified Qari and Islamic scholar based in Lahore, Pakistan. With 5 years of professional online teaching experience, he has guided hundreds of students in the USA, UK, and Canada to recite the Holy Quran with authentic Tajweed and spiritual devotion.',
   profileUrl: '/tutors',
 };
 
