@@ -27,6 +27,64 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
+// TODO: [OWNER INPUT NEEDED] Replace these placeholders with the verified author details before publishing.
+const TARTEEL_VS_TAJWEED_AUTHOR = {
+  name: '[OWNER INPUT NEEDED: Author Name]',
+  qualification: '[OWNER INPUT NEEDED: Qualification / Ijazah]',
+  bio: '[OWNER INPUT NEEDED: Short 1-2 sentence author bio and teaching background]',
+  profileUrl: '/tutors',
+};
+
+const TARTEEL_VS_TAJWEED_DATES = {
+  publishedVisible: 'August 1, 2026',
+  publishedIso: '2026-08-01T00:00:00+00:00',
+  updatedVisible: 'December 1, 2026',
+  updatedIso: '2026-12-01T00:00:00+00:00',
+};
+
+const TARTEEL_VS_TAJWEED_FAQS = [
+  {
+    question: 'Is Tarteel the same as Tajweed?',
+    answer:
+      'No. Tajweed refers to the technical rules of correct pronunciation, articulation points, and vowel characteristics. Tarteel describes the commanded manner of reciting the Quran in a measured, distinct, and reflective state as outlined in Quran 73:4.',
+  },
+  {
+    question: 'Does Tarteel mean reading slowly?',
+    answer:
+      'No. Tarteel does not simply mean reciting slowly. While measured pacing naturally results from Tarteel, true Tarteel emphasizes reciting without rushing, articulating each letter distinctly, pausing appropriately, and contemplating the meaning of the verses.',
+  },
+  {
+    question: 'Does the Tarteel app correct Tajweed mistakes?',
+    answer:
+      'The Tarteel app mainly focuses on word-level mistakes, memorization tracking, and verse search, and does not replace a qualified teacher for detailed Tajweed correction (such as Makharij, Madd counts, and Ghunnah).',
+  },
+  {
+    question: 'Is Tajweed important for Quran recitation?',
+    answer:
+      'Yes. Tajweed preserves the authentic pronunciation of the Quranic text as revealed. Correct application of Tajweed rules prevents mispronunciations that could alter word meanings, ensuring the Quran is recited accurately and respectfully.',
+  },
+  {
+    question: 'Can I learn Tajweed and Tarteel together?',
+    answer:
+      'Yes. Students learn Tajweed rules for phonetic accuracy while practicing Tarteel by reciting at a measured pace, avoiding haste, and reflecting on the meaning. A qualified teacher helps align correct pronunciation with deliberate recitation.',
+  },
+  {
+    question: 'What are the three common speeds of Quran recitation?',
+    answer:
+      'Classical scholars identify three recognized recitation speeds: Tahqiq (a slow, meticulous pace used primarily for teaching and practice), Tadwir (a moderate, medium pace common in daily prayers), and Hadr (a swift pace used for revision), all of which must strictly maintain proper Tajweed rules.',
+  },
+  {
+    question: 'What is the difference between Murattal and Mujawwad?',
+    answer:
+      'Murattal is a straightforward, measured recitation style focused on clear, consistent reading for study and devotion. Mujawwad is an elaborate, melodic style featuring dynamic vocal modulations used in formal gatherings and recitation assemblies. Both styles require strict adherence to Tajweed.',
+  },
+  {
+    question: 'What is the difference between Tajweed, Tarteel and Tilawah?',
+    answer:
+      'Tilawah is the general act of reciting the Quran. Tajweed provides the foundational rules for accurate letter pronunciation and phonetic characteristics. Tarteel describes the commanded manner of reciting in a clear, measured, and reflective state.',
+  },
+];
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const resolvedParams = await params;
   const dbData = readDB();
@@ -117,7 +175,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : isKidsUsaBlog
     ? 'Online Quran Classes for Kids in the USA (2026): Compared'
     : isTarteelVsTajweedBlog
-    ? "Tajweed vs Tarteel: What's the Difference?"
+    ? 'Tajweed vs Tarteel: 5 Differences (and the Tarteel App)'
     : isWeekendQuranBlog
     ? 'Weekend Quran Classes with Tajweed | Learn at Your Own Pace'
     : isBeginnersBlog
@@ -141,7 +199,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : isOnlineVsInPersonBlog
     ? 'Compare cost, flexibility, teacher quality and progress in online vs in-person Quran classes. Plans from $30/month with a 3-day free trial.'
     : isTarteelVsTajweedBlog
-    ? 'Tarteel means reciting slowly and clearly, while tajweed is the set of rules. Learn how they differ and how to practice both. Try a 3-day free trial.'
+    ? 'Tajweed is the pronunciation rules; Tarteel is measured, reflective recitation (Quran 73:4). Side-by-side table + does the Tarteel app fix mistakes?'
     : isKidsUsaBlog
     ? 'Compare top 1-on-1 online Quran classes for kids in the USA. Certified tutors, flexible US time zones, and a 3-day free trial. Plans from $30/mo.'
     : isBeginnersBlog
@@ -171,7 +229,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           url: coverImgUrl,
           width: 1200,
           height: 630,
-          alt: blog.title,
+          alt: isTarteelVsTajweedBlog
+            ? 'Two Muslim students reading the Quran on a wooden rehal during a live online Tajweed and Tarteel lesson with a female teacher on a laptop'
+            : blog.title,
         },
       ],
     },
@@ -256,7 +316,7 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <>
-      {!isKidsUsaBlog && !isMakharijBlog && (
+      {!isKidsUsaBlog && !isMakharijBlog && !isTarteelVsTajweedBlog && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
@@ -2397,12 +2457,19 @@ export default async function BlogPostPage({ params }: Props) {
                 {
                   "@type": "Article",
                   "headline": "Tajweed vs. Tarteel: 5 Key Differences Every Quran Student Should Know",
-                  "description": "What is the exact difference between Tajweed and Tarteel in the Quran? See our side-by-side comparison table, Surah Al-Muzzammil proof, & pronunciation rules.",
-                  "author": {
-                    "@type": "Organization",
-                    "name": "OQTutor Editorial Team",
-                    "url": "https://www.oqtutor.com"
-                  },
+                  "description": "Tajweed is the pronunciation rules; Tarteel is measured, reflective recitation (Quran 73:4). Side-by-side table + does the Tarteel app fix mistakes?",
+                  "author": TARTEEL_VS_TAJWEED_AUTHOR.name.startsWith('[OWNER INPUT NEEDED')
+                    ? {
+                        "@type": "Organization",
+                        "name": "OQTutor",
+                        "url": "https://www.oqtutor.com/tutors"
+                      }
+                    : {
+                        "@type": "Person",
+                        "name": TARTEEL_VS_TAJWEED_AUTHOR.name,
+                        "jobTitle": TARTEEL_VS_TAJWEED_AUTHOR.qualification,
+                        "url": `https://www.oqtutor.com${TARTEEL_VS_TAJWEED_AUTHOR.profileUrl}`
+                      },
                   "publisher": {
                     "@type": "Organization",
                     "name": "OQTutor",
@@ -2413,94 +2480,20 @@ export default async function BlogPostPage({ params }: Props) {
                     }
                   },
                   "mainEntityOfPage": "https://www.oqtutor.com/blog/tajweed-vs-tarteel-difference",
-                  "datePublished": "2026-08-17T00:00:00+00:00",
-                  "dateModified": "2026-10-28T00:00:00+00:00",
-                  "image": "https://www.oqtutor.com/blog/tarteel-vs-tajweed-difference/tarteel-vs-tajweed-quran-rehal.jpg"
+                  "datePublished": TARTEEL_VS_TAJWEED_DATES.publishedIso,
+                  "dateModified": TARTEEL_VS_TAJWEED_DATES.updatedIso,
+                  "image": "https://www.oqtutor.com/tajweed-vs-tarteel-cover.jpg"
                 },
                 {
                   "@type": "FAQPage",
-                  "mainEntity": [
-                    {
-                      "@type": "Question",
-                      "name": "What is the difference between Tajweed and Tarteel?",
-                      "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "The primary difference is that Tajweed refers to the precise mechanics and phonetic rules of Arabic pronunciation (articulation points Makharij, letter characteristics Sifat, vowel elongations Madd, and nasalization Ghunnah), whereas Tarteel refers to the calm, measured, and deliberate manner of recitation accompanied by reflection and contemplation (Tadabbur), as commanded in Surah Al-Muzzammil (73:4). Tajweed provides the correct letters; Tarteel provides the contemplative rhythm."
-                      }
-                    },
-                    {
-                      "@type": "Question",
-                      "name": "Does Tarteel include Tajweed rules?",
-                      "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes, Tarteel inherently includes Tajweed. As Ali ibn Abi Talib (RA) famously defined: 'Tarteel is the Tajweed (beautification and precise pronunciation) of the letters and knowing the places of stopping (Waqf).' One cannot perform true Tarteel without applying correct Tajweed rules."
-                      }
-                    },
-                    {
-                      "@type": "Question",
-                      "name": "Is Tarteel the same as Tajweed?",
-                      "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "No. Tajweed and Tarteel are distinct yet complementary concepts. Tajweed refers to the precise rules and mechanics of Arabic pronunciation, articulation points (Makharij), and phonetic characteristics (Sifat). Tarteel refers to reciting the Quran in a measured, distinct, and deliberate manner with reflection and contemplation, as commanded in Quran 73:4."
-                      }
-                    },
-                    {
-                      "@type": "Question",
-                      "name": "Does Tarteel mean reading slowly?",
-                      "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "No. Tarteel does not simply mean reciting slowly. While measured pacing naturally results from Tarteel, true Tarteel emphasizes reciting without rushing, articulating each letter distinctly, pausing appropriately, and contemplating the meaning of the verses."
-                      }
-                    },
-                    {
-                      "@type": "Question",
-                      "name": "Is Tajweed important for Quran recitation?",
-                      "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes. Tajweed preserves the authentic pronunciation of the Quranic text as revealed. Correct application of Tajweed rules prevents mispronunciations that could alter word meanings, ensuring the Quran is recited accurately and respectfully."
-                      }
-                    },
-                    {
-                      "@type": "Question",
-                      "name": "Can I learn Tajweed and Tarteel together?",
-                      "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes. Students learn Tajweed rules for phonetic accuracy while practicing Tarteel by reciting at a measured pace, avoiding haste, and reflecting on the meaning. A qualified teacher helps align correct pronunciation with deliberate recitation."
-                      }
-                    },
-                    {
-                      "@type": "Question",
-                      "name": "What are the three common speeds of Quran recitation?",
-                      "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Classical scholars identify three recognized recitation speeds: Tahqiq (a slow, meticulous pace used primarily for teaching and practice), Tadwir (a moderate, medium pace common in daily prayers), and Hadr (a swift pace used for revision), all of which must strictly maintain proper Tajweed rules."
-                      }
-                    },
-                    {
-                      "@type": "Question",
-                      "name": "What is the difference between Murattal and Mujawwad?",
-                      "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Murattal is a straightforward, measured recitation style focused on clear, consistent reading for study and devotion. Mujawwad is an elaborate, melodic style featuring dynamic vocal modulations used in formal gatherings and recitation assemblies. Both styles require strict adherence to Tajweed."
-                      }
-                    },
-                    {
-                      "@type": "Question",
-                      "name": "What is the difference between Tajweed, Tarteel and Tilawah?",
-                      "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Tilawah is the general act of reciting the Quran. Tajweed provides the foundational rules for accurate letter pronunciation and phonetic characteristics. Tarteel describes the commanded manner of reciting in a clear, measured, and reflective state."
-                      }
-                    },
-                    {
-                      "@type": "Question",
-                      "name": "Does the Tarteel app correct Tajweed mistakes?",
-                      "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "No, the Tarteel AI app cannot reliably correct Tajweed mistakes. While Tarteel is an effective companion for Hifz memorization tracking and catching missed words, AI voice recognition cannot accurately evaluate nuanced throat articulation (Makharij), subtle letter characteristics (Sifat), exact vowel elongation counts (Madd), or Ghunnah nasalization. Accurate Tajweed correction requires live feedback from a qualified human Quran teacher."
-                      }
+                  "mainEntity": TARTEEL_VS_TAJWEED_FAQS.map((faq) => ({
+                    "@type": "Question",
+                    "name": faq.question,
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": faq.answer
                     }
-                  ]
+                  }))
                 }
               ]
             })
@@ -2534,7 +2527,7 @@ export default async function BlogPostPage({ params }: Props) {
                 : blog.title}
             </h1>
             <div className="h-1 w-24 bg-secondary mx-auto mt-6 mb-6 rounded-full" />
-            <div className="flex items-center justify-center space-x-6 text-xs text-muted-text font-medium">
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-text font-medium">
               <span className="flex items-center space-x-1.5">
                 <Clock className="h-4 w-4 text-primary" />
                 <span>{blog.readTime}</span>
@@ -2544,11 +2537,21 @@ export default async function BlogPostPage({ params }: Props) {
                 <span>
                   Published {blog.publishedAt || 'July 26, 2026'}
                   {isKidsUsaBlog && ' • Last updated: [OWNER INPUT NEEDED: date]'}
+                  {isTarteelVsTajweedBlog && ` • Last updated: ${TARTEEL_VS_TAJWEED_DATES.updatedVisible}`}
                 </span>
               </span>
               <span className="flex items-center space-x-1.5">
                 <BookOpen className="h-4 w-4 text-emerald-500" />
-                <span>By {isKidsUsaBlog ? 'Qari Muhammad Imran' : (blog.authorName || 'OQTutor Senior Scholars')}</span>
+                {isTarteelVsTajweedBlog ? (
+                  <span>
+                    By{' '}
+                    <Link href={TARTEEL_VS_TAJWEED_AUTHOR.profileUrl} className="text-primary hover:underline font-semibold">
+                      {TARTEEL_VS_TAJWEED_AUTHOR.name}
+                    </Link>
+                  </span>
+                ) : (
+                  <span>By {isKidsUsaBlog ? 'Qari Muhammad Imran' : (blog.authorName || 'OQTutor Senior Scholars')}</span>
+                )}
               </span>
             </div>
           </div>
@@ -2557,7 +2560,7 @@ export default async function BlogPostPage({ params }: Props) {
             <div className="relative mb-10 h-64 sm:h-96 overflow-hidden rounded-3xl border border-card-border shadow-xl">
               <Image
                 src={blog.coverImage}
-                alt={isOnlineIslamicStudiesCurriculumKidsBlog ? "Certified male tutor teaching a young Muslim boy the 5 Pillars of Islam in an online Islamic Studies class" : isOnlineIslamicStudiesKidsBlog ? "Young Muslim boy wearing headphones learning online Islamic studies and steps of Wudu with live tutor" : isRoleParentsBlog ? "Muslim father teaching his two sons Holy Quran at home on wooden rehal" : isUKCompleteGuideBlog ? "Muslim family attending an online Quran class in the UK" : isWhyNooraniQaidaEssentialBlog ? "Noorani Qaida book showing lessons for learning to read the Quran" : blog.title}
+                alt={isOnlineIslamicStudiesCurriculumKidsBlog ? "Certified male tutor teaching a young Muslim boy the 5 Pillars of Islam in an online Islamic Studies class" : isOnlineIslamicStudiesKidsBlog ? "Young Muslim boy wearing headphones learning online Islamic studies and steps of Wudu with live tutor" : isRoleParentsBlog ? "Muslim father teaching his two sons Holy Quran at home on wooden rehal" : isUKCompleteGuideBlog ? "Muslim family attending an online Quran class in the UK" : isWhyNooraniQaidaEssentialBlog ? "Noorani Qaida book showing lessons for learning to read the Quran" : isTarteelVsTajweedBlog ? "Two Muslim students reading the Quran on a wooden rehal during a live online Tajweed and Tarteel lesson with a female teacher on a laptop" : blog.title}
                 fill
                 priority
                 sizes="(max-width: 768px) 100vw, 896px"
@@ -4986,88 +4989,7 @@ function ArticleContentTarteelVsTajweed() {
       {/* Introduction */}
       <section className="space-y-4">
         <p className="text-base sm:text-lg leading-relaxed text-foreground font-medium">
-          When learning how to recite the Holy Quran, students often encounter the terms <strong>Tajweed</strong> and <strong>Tarteel</strong>. While both are essential to proper Quranic recitation, they are not synonyms. Tajweed refers to the rules and mechanics of correct Arabic pronunciation and articulation, ensuring every letter is pronounced from its authentic source. Tarteel, on the other hand, describes reciting the Quran in a measured, clear, and deliberate manner that encourages reflection and understanding.
-        </p>
-
-        {/* 3-Column Structured Comparison Table for Featured Snippet Capture */}
-        <div className="overflow-x-auto rounded-2xl border border-card-border shadow-sm my-6 not-prose">
-          <table className="w-full text-left border-collapse text-sm">
-            <caption className="sr-only">Tajweed vs Tarteel Side-by-Side Comparison Table</caption>
-            <thead>
-              <tr className="bg-primary/10 border-b border-card-border text-foreground">
-                <th scope="col" className="py-3.5 px-4 sm:px-6 font-bold text-sm sm:text-base text-foreground w-1/4">
-                  Feature
-                </th>
-                <th scope="col" className="py-3.5 px-4 sm:px-6 font-bold text-sm sm:text-base text-primary w-3/8">
-                  Tajweed
-                </th>
-                <th scope="col" className="py-3.5 px-4 sm:px-6 font-bold text-sm sm:text-base text-secondary w-3/8">
-                  Tarteel
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-card-border/60 text-muted-text">
-              <tr className="hover:bg-primary/[0.02] transition-colors">
-                <td className="py-3.5 px-4 sm:px-6 font-semibold text-foreground">
-                  Literal Meaning
-                </td>
-                <td className="py-3.5 px-4 sm:px-6">
-                  &ldquo;To improve, beautify, or make better&rdquo; (derived from the Arabic root <em>J-W-D</em>).
-                </td>
-                <td className="py-3.5 px-4 sm:px-6">
-                  &ldquo;To arrange nicely, order methodically, and utter in a slow, well-measured rhythm&rdquo; (from <em>R-T-L</em>).
-                </td>
-              </tr>
-              <tr className="hover:bg-primary/[0.02] transition-colors">
-                <td className="py-3.5 px-4 sm:px-6 font-semibold text-foreground">
-                  Core Focus
-                </td>
-                <td className="py-3.5 px-4 sm:px-6">
-                  The technical phonetics and mechanics of recitation: precise articulation points (Makharij), letter characteristics (Sifat), vowel elongation counts (Madd), and nasalization (Ghunnah).
-                </td>
-                <td className="py-3.5 px-4 sm:px-6">
-                  The overall tempo, cadence, and contemplative state of recitation: unhurried pacing, mindful pauses, and deep reflection on the divine message (Tadabbur).
-                </td>
-              </tr>
-              <tr className="hover:bg-primary/[0.02] transition-colors">
-                <td className="py-3.5 px-4 sm:px-6 font-semibold text-foreground">
-                  Quranic Reference
-                </td>
-                <td className="py-3.5 px-4 sm:px-6">
-                  Codified from the authentic oral tradition and recitation of Prophet Muhammad (Sunnah).
-                </td>
-                <td className="py-3.5 px-4 sm:px-6">
-                  Direct divine commandment in Surah Al-Muzzammil (73:4): <em>&ldquo;And recite the Quran with measured recitation [Tarteel].&rdquo;</em> (وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا).
-                </td>
-              </tr>
-              <tr className="hover:bg-primary/[0.02] transition-colors">
-                <td className="py-3.5 px-4 sm:px-6 font-semibold text-foreground">
-                  Practical Application
-                </td>
-                <td className="py-3.5 px-4 sm:px-6">
-                  Pronouncing every Arabic letter cleanly from its authentic throat, tongue, or lip point, ensuring the sacred meaning is preserved without corruption.
-                </td>
-                <td className="py-3.5 px-4 sm:px-6">
-                  Reciting slowly without rushing, honoring stopping and starting markers (Waqf &amp; Ibtida), and reciting with heart presence.
-                </td>
-              </tr>
-              <tr className="hover:bg-primary/[0.02] transition-colors">
-                <td className="py-3.5 px-4 sm:px-6 font-semibold text-foreground">
-                  How to Master Both
-                </td>
-                <td className="py-3.5 px-4 sm:px-6">
-                  Requires 1-on-1 live auditory correction (Talaqqi) with an Ijazah-certified Quran tutor who can diagnose subtle throat and mouth placement errors.
-                </td>
-                <td className="py-3.5 px-4 sm:px-6">
-                  Cultivated through conscious breath control, learning Quranic vocabulary/Tafseer, and combining technical Tajweed with relaxed, reflective prayer recitation.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <p className="text-base text-muted-text leading-relaxed">
-          Understanding the distinction between these two concepts helps students focus not only on technical phonetic accuracy, but also on the contemplative spirit with which the Quran was revealed to be recited.
+          When learning to recite the Holy Quran, students and parents often hear the terms <strong>Tajweed</strong> and <strong>Tarteel</strong> used interchangeably. Although they work together in every sincere recitation, they describe two distinct dimensions—and understanding both helps you combine phonetic accuracy with calm reflection.
         </p>
       </section>
 
@@ -5089,11 +5011,11 @@ function ArticleContentTarteelVsTajweed() {
       <div className="glass p-3 sm:p-4 rounded-3xl border border-card-border overflow-hidden shadow-lg not-prose">
         <div className="relative h-64 sm:h-96 w-full rounded-2xl overflow-hidden bg-foreground/5">
           <Image
-            src="/tajweed-vs-tarteel-cover.jpg"
-            alt="Two young students practicing Quran recitation with an online teacher on a laptop"
+            src="/tajweed-vs-tarteel-1.jpg"
+            alt="Muslim student sitting peacefully on a mosque carpet in warm sunlight, reflecting quietly during Quran recitation"
             fill
             className="object-cover"
-            priority
+            loading="lazy"
             sizes="(max-width: 768px) 100vw, 800px"
           />
         </div>
@@ -5171,7 +5093,7 @@ function ArticleContentTarteelVsTajweed() {
         <div className="relative h-64 sm:h-96 w-full rounded-2xl overflow-hidden bg-foreground/5">
           <Image
             src="/tajweed-vs-tarteel-2.jpg"
-            alt="Peaceful mosque minarets at sunset representing contemplation during Quran recitation"
+            alt="White and teal mosque interior with an ornate Arabic calligraphy dome and a wooden Quran rehal in the center"
             fill
             className="object-cover"
             loading="lazy"
@@ -5195,24 +5117,30 @@ function ArticleContentTarteelVsTajweed() {
         {/* Comparison Table */}
         <div className="overflow-x-auto rounded-2xl border border-card-border shadow-sm not-prose">
           <table className="w-full text-left border-collapse text-sm">
+            <caption className="sr-only">Tajweed vs Tarteel: Key Differences Comparison Table</caption>
             <thead>
               <tr className="bg-primary/10 border-b border-card-border text-foreground">
-                <th className="py-3.5 px-4 sm:px-6 font-bold text-xs sm:text-sm uppercase tracking-wider w-1/4">
+                <th scope="col" className="py-3.5 px-4 sm:px-6 font-bold text-xs sm:text-sm uppercase tracking-wider w-1/4">
                   Feature
                 </th>
-                <th className="py-3.5 px-4 sm:px-6 font-bold text-xs sm:text-sm uppercase tracking-wider w-3/8">
+                <th scope="col" className="py-3.5 px-4 sm:px-6 font-bold text-xs sm:text-sm uppercase tracking-wider w-3/8">
                   Tajweed
                 </th>
-                <th className="py-3.5 px-4 sm:px-6 font-bold text-xs sm:text-sm uppercase tracking-wider w-3/8">
+                <th scope="col" className="py-3.5 px-4 sm:px-6 font-bold text-xs sm:text-sm uppercase tracking-wider w-3/8">
                   Tarteel
                 </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-card-border/60 text-muted-text">
               <tr className="hover:bg-primary/[0.02] transition-colors">
+                <td className="py-3 px-4 sm:px-6 font-semibold text-foreground">Literal Meaning</td>
+                <td className="py-3 px-4 sm:px-6">&ldquo;To improve, beautify, or make better&rdquo; (from the Arabic root <em>J-W-D</em>).</td>
+                <td className="py-3 px-4 sm:px-6">&ldquo;To arrange nicely, order methodically, and utter in a well-measured rhythm&rdquo; (from <em>R-T-L</em>).</td>
+              </tr>
+              <tr className="hover:bg-primary/[0.02] transition-colors">
                 <td className="py-3 px-4 sm:px-6 font-semibold text-foreground">Main focus</td>
-                <td className="py-3 px-4 sm:px-6">Correct pronunciation, articulation points, and phonetic rules.</td>
-                <td className="py-3 px-4 sm:px-6">Measured, clear, and deliberate manner of recitation.</td>
+                <td className="py-3 px-4 sm:px-6">Correct pronunciation, articulation points, and phonetic rules so meaning is preserved.</td>
+                <td className="py-3 px-4 sm:px-6">Measured, clear, and deliberate manner of recitation with heart presence (Tadabbur).</td>
               </tr>
               <tr className="hover:bg-primary/[0.02] transition-colors">
                 <td className="py-3 px-4 sm:px-6 font-semibold text-foreground">Main question</td>
@@ -5222,17 +5150,17 @@ function ArticleContentTarteelVsTajweed() {
               <tr className="hover:bg-primary/[0.02] transition-colors">
                 <td className="py-3 px-4 sm:px-6 font-semibold text-foreground">Includes</td>
                 <td className="py-3 px-4 sm:px-6">Makharij, Sifat, Madd, Ghunnah, Noon/Meem rules, and Qalqalah.</td>
-                <td className="py-3 px-4 sm:px-6">Appropriate pacing, distinct words, pause observance, and reflection.</td>
+                <td className="py-3 px-4 sm:px-6">Appropriate pacing, distinct words, honoring Waqf &amp; Ibtida stops, and reflection.</td>
               </tr>
               <tr className="hover:bg-primary/[0.02] transition-colors">
                 <td className="py-3 px-4 sm:px-6 font-semibold text-foreground">Quranic connection</td>
-                <td className="py-3 px-4 sm:px-6">Applied in proper recitation as practiced by the Prophet ﷺ.</td>
-                <td className="py-3 px-4 sm:px-6">Explicitly commanded in Surah Al-Muzzammil (Quran 73:4).</td>
+                <td className="py-3 px-4 sm:px-6">Codified from the authentic oral tradition and recitation of the Prophet ﷺ (Sunnah).</td>
+                <td className="py-3 px-4 sm:px-6">Explicitly commanded in Surah Al-Muzzammil (Quran 73:4): <em>وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</em>.</td>
               </tr>
               <tr className="hover:bg-primary/[0.02] transition-colors">
                 <td className="py-3 px-4 sm:px-6 font-semibold text-foreground">How to improve</td>
-                <td className="py-3 px-4 sm:px-6">Systematic rule study, phonetic drills, and qualified teacher feedback.</td>
-                <td className="py-3 px-4 sm:px-6">Deliberate pacing, avoiding rush, and studying basic verse meanings.</td>
+                <td className="py-3 px-4 sm:px-6">Systematic rule study, phonetic drills, and 1-on-1 live auditory correction (Talaqqi) with a qualified teacher.</td>
+                <td className="py-3 px-4 sm:px-6">Conscious breath control, deliberate pacing, avoiding rush, and studying basic verse meanings (Tafseer).</td>
               </tr>
               <tr className="hover:bg-primary/[0.02] transition-colors">
                 <td className="py-3 px-4 sm:px-6 font-semibold text-foreground">Relationship</td>
@@ -5321,6 +5249,7 @@ function ArticleContentTarteelVsTajweed() {
             <CheckCircle className="h-4 w-4 text-primary shrink-0 mt-1" />
             <span><strong>Imam Ibn Kathir</strong> explained that the command to recite with Tarteel means to recite slowly and distinctly, which aids in understanding and contemplating the Quran.</span>
           </li>
+          {/* TODO: [OWNER INPUT NEEDED] Please provide the classical source/takhrij reference (book, volume/page, or narration chain) for Abdullah ibn Mas'ud's statement about not scattering the Quran like dry sand or rushing through it like poetry. */}
           <li className="flex items-start space-x-2.5">
             <CheckCircle className="h-4 w-4 text-primary shrink-0 mt-1" />
             <span><strong>Early Companions</strong>, such as Abdullah ibn Mas&apos;ud (may Allah be pleased with him), advised learners not to scatter the Quran like dry sand or rush through it like reciting poetry, but rather to pause at its wonders and move hearts with its recitation.</span>
@@ -5344,7 +5273,7 @@ function ArticleContentTarteelVsTajweed() {
           <li><strong>Tarteel provides the atmosphere:</strong> It prevents the reciter from treating recitation as a rushed mechanical exercise without presence of heart.</li>
         </ul>
         <p className="text-base text-muted-text">
-          Students do not need to finish Tajweed before beginning Tarteel. From the first day a beginner starts reading short Surahs, they can apply the Tajweed rules they know while maintaining a calm, unhurried pace. Tajweed is a lifelong standard of precision, not a temporary beginner phase.
+          Students do not need to finish Tajweed before beginning Tarteel. From the first day a beginner starts with foundational reading like <Link href="/courses/noorani-qaida" className="text-primary font-semibold hover:underline">Noorani Qaida</Link> or short Surahs, they can apply the Tajweed rules they know while maintaining a calm, unhurried pace. Tajweed is a lifelong standard of precision, not a temporary beginner phase.
         </p>
       </section>
 
@@ -5377,7 +5306,7 @@ function ArticleContentTarteelVsTajweed() {
             <div className="p-4 rounded-xl bg-primary/5 border border-primary/20 space-y-1.5">
               <h4 className="text-sm font-bold text-foreground">The Tajweed Pronunciation Rules:</h4>
               <ul className="text-xs sm:text-sm text-muted-text space-y-1 list-disc list-inside">
-                <li><strong className="text-foreground">Light Raa (Tarqeeq):</strong> In <em>Rattili</em> (رَتِّلِ), the Raa is pronounced lightly due to the Kasrah.</li>
+                <li><strong className="text-foreground">Heavy Raa (Tafkheem):</strong> In <em>Rattili</em> (رَتِّلِ), the Raa carries a Fathah, so it is pronounced heavily (Tafkheem).</li>
                 <li><strong className="text-foreground">Heavy Raa (Tafkheem):</strong> In <em>Al-Qur&apos;an</em> (الْقُرْآنَ), the Raa Sakinah is heavy due to the preceding Dammah, followed by a 2-count Madd Badal.</li>
                 <li><strong className="text-foreground">Madd &apos;Iwad Stop:</strong> In <em>Tartīlā</em> (تَرْتِيلًا), the Tanween Fath upon pausing (Waqf) transforms into a 2-count vowel prolongation (<em>Tartīlaa</em>).</li>
               </ul>
@@ -5454,7 +5383,7 @@ function ArticleContentTarteelVsTajweed() {
         <div className="relative h-64 sm:h-96 w-full rounded-2xl overflow-hidden bg-foreground/5">
           <Image
             src="/tajweed-vs-tarteel-3.png"
-            alt="Architectural dome of a mosque reflecting serenity and precision in Quran recitation"
+            alt="Silhouette of mosque domes and tall minarets against a golden sunset sky"
             fill
             className="object-cover"
             loading="lazy"
@@ -5530,7 +5459,7 @@ function ArticleContentTarteelVsTajweed() {
             <div>
               <h3 className="text-sm font-bold text-foreground">Have a qualified Quran teacher correct your recitation</h3>
               <p className="text-xs sm:text-sm text-muted-text mt-0.5 leading-relaxed">
-                Regular feedback from an <Link href="/tutors" className="text-primary font-semibold hover:underline">experienced Quran tutor</Link> ensures pronunciation mistakes are caught early before they become ingrained habits. For North American families looking for structured youth instruction, exploring certified <Link href="/blog/best-online-quran-classes-for-kids-in-usa" className="text-primary font-semibold hover:underline">online Quran classes for kids in the USA</Link> provides 1-on-1 personalized guidance aligned with US school schedules.
+                Regular feedback from an <Link href="/tutors" className="text-primary font-semibold hover:underline">experienced Quran tutor</Link> ensures pronunciation mistakes are caught early before they become ingrained habits. For families across the <Link href="/locations/usa" className="text-primary font-semibold hover:underline">United States</Link> looking for structured youth instruction, exploring certified <Link href="/blog/best-online-quran-classes-for-kids-in-usa" className="text-primary font-semibold hover:underline">online Quran classes for kids in the USA</Link> provides 1-on-1 personalized guidance aligned with US school schedules.
               </p>
             </div>
           </div>
@@ -5600,7 +5529,7 @@ function ArticleContentTarteelVsTajweed() {
         </h2>
         
         <p className="text-base text-muted-text leading-relaxed">
-          With the rise of AI-driven Quran applications, many learners ask: <strong>Does the Tarteel app correct Tajweed mistakes?</strong> In short: <strong>No, the Tarteel AI app cannot reliably correct Tajweed mistakes.</strong> While the Tarteel app is an innovative and beneficial digital companion for <strong>voice search, verse tracking, and Hifz memorization testing</strong>, it is not engineered to replace a qualified human Quran teacher for authentic Tajweed correction.
+          With the rise of AI-driven Quran applications, many learners ask: <strong>Does the Tarteel app correct Tajweed mistakes?</strong> In short, <strong>the Tarteel app mainly focuses on word-level mistakes, memorization tracking, and verse search, and does not replace a qualified teacher for detailed Tajweed correction (such as Makharij, Madd counts, and Ghunnah).</strong>
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 not-prose">
@@ -5626,20 +5555,20 @@ function ArticleContentTarteelVsTajweed() {
 
           <div className="p-5 rounded-2xl glass border border-amber-500/20 bg-amber-500/5 space-y-3">
             <span className="text-xs font-bold text-amber-600 uppercase tracking-wider px-2.5 py-0.5 bg-amber-500/10 rounded-full inline-block">
-              Where AI Fails for Tajweed Correction
+              Tajweed Details Requiring a Teacher
             </span>
             <ul className="space-y-2 text-xs sm:text-sm text-muted-text">
               <li className="flex items-start space-x-2">
                 <span className="text-amber-500 font-bold shrink-0 mt-0.5">&times;</span>
-                <span><strong className="text-foreground">Makharij (Letter Origins):</strong> Cannot detect whether deep throat letters like <em>&lsquo;Ayn</em> (ع) or <em>Haa</em> (ح) are articulated from the authentic point.</span>
+                <span><strong className="text-foreground">Makharij (Letter Origins):</strong> Detailed throat and tongue articulation for letters like <em>&lsquo;Ayn</em> (ع) or <em>Haa</em> (ح) benefits from live human listening.</span>
               </li>
               <li className="flex items-start space-x-2">
                 <span className="text-amber-500 font-bold shrink-0 mt-0.5">&times;</span>
-                <span><strong className="text-foreground">Madd Prolongation Counts:</strong> Cannot accurately count precise Harakat (2, 4, 5, or 6 counts) across variable tempos.</span>
+                <span><strong className="text-foreground">Madd Prolongation Counts:</strong> Holding exact Harakat counts (2, 4, 5, or 6 counts) consistently across changing tempos is best checked by a teacher.</span>
               </li>
               <li className="flex items-start space-x-2">
                 <span className="text-amber-500 font-bold shrink-0 mt-0.5">&times;</span>
-                <span><strong className="text-foreground">Micro-Phonetics:</strong> Misses subtle Ghunnah nasalization, Qalqalah echoing, and Ikhfa hiding rules.</span>
+                <span><strong className="text-foreground">Micro-Phonetics:</strong> Subtle Ghunnah nasalization, Qalqalah echoing, and Ikhfa rules require nuanced auditory feedback.</span>
               </li>
             </ul>
           </div>
@@ -5647,20 +5576,20 @@ function ArticleContentTarteelVsTajweed() {
 
         <div className="space-y-3">
           <h3 className="text-lg sm:text-xl font-bold text-foreground">
-            Why AI Speech Recognition Cannot Replace a Human Quran Teacher
+            Why Speech Recognition Does Not Replace a Human Quran Teacher
           </h3>
           <p className="text-base text-muted-text leading-relaxed">
-            Speech recognition models in mobile applications rely on acoustic probability. The software listens to the audio waveform and predicts which word you intended to recite. If you substitute a soft <em>Taa</em> (ت) for an emphatic <em>Taa</em> (ط), or mispronounce <em>Daad</em> (ض) as <em>Zaad</em> or <em>Dhaal</em> (ذ), the app frequently marks the word correct because the acoustic footprint is close enough to identify the word. In classical Tajweed, however, this constitutes a clear mistake (<em>Lahn Jali</em>) that can alter the Quranic meaning entirely.
+            Speech recognition models in mobile applications rely on acoustic probability to predict which word you recited. If a learner mixes up a soft <em>Taa</em> (ت) and an emphatic <em>Taa</em> (ط), or mispronounces <em>Daad</em> (ض) and <em>Dhaal</em> (ذ), a word-focused model may still recognize the intended word, whereas in classical Tajweed that difference is a clear mistake (<em>Lahn Jali</em>) that can affect meaning.
           </p>
           <p className="text-base text-muted-text leading-relaxed">
-            Furthermore, Islamic scholarship has maintained for over 1,400 years that the Quran must be learned through <strong>Talaqqi</strong>—direct oral transmission. A qualified teacher not only listens to acoustic frequencies that smartphone microphones compress, but also observes physical mouth shape, jaw alignment, and tongue placement.
+            Furthermore, Islamic scholarship has maintained for over 1,400 years that the Quran is best learned through <strong>Talaqqi</strong>—direct oral transmission. A qualified teacher listens closely to subtle sounds and can also guide physical mouth shape, jaw alignment, and tongue placement.
           </p>
         </div>
 
         <div className="p-5 rounded-2xl glass border border-primary/20 bg-primary/5 space-y-2 not-prose">
           <h3 className="text-sm font-bold text-foreground">Practical Recommendation:</h3>
           <p className="text-xs sm:text-sm text-muted-text leading-relaxed">
-            Use the Tarteel app as a convenient digital drill partner for solo Hifz revision and tracking daily reading consistency. However, for learning and correcting Tajweed rules, study with an experienced tutor in <Link href="/courses/tajweed" className="text-primary font-semibold hover:underline">1-on-1 live online Tajweed classes</Link> who can provide immediate, real-time auditory correction. If you are a parent seeking accredited child-focused instruction, explore our comparison of the best <Link href="/blog/best-online-quran-classes-for-kids-in-usa" className="text-primary font-semibold hover:underline">online Quran classes for kids in the USA</Link>.
+            Use the Tarteel app as a helpful companion for solo Hifz revision, word-level error alerts, and verse search. However, for learning and correcting Tajweed rules, study with an experienced tutor in <Link href="/courses/tajweed" className="text-primary font-semibold hover:underline">1-on-1 live online Tajweed classes</Link> who can provide immediate, real-time auditory correction. If you are a parent seeking accredited child-focused instruction, explore our comparison of the best <Link href="/blog/best-online-quran-classes-for-kids-in-usa" className="text-primary font-semibold hover:underline">online Quran classes for kids in the USA</Link>.
           </p>
         </div>
       </section>
@@ -5672,65 +5601,45 @@ function ArticleContentTarteelVsTajweed() {
         </h2>
 
         <div className="space-y-4 not-prose">
-          <div className="p-5 rounded-2xl glass border border-card-border space-y-2">
-            <h3 className="text-base font-bold text-foreground">Is Tarteel the same as Tajweed?</h3>
-            <p className="text-xs sm:text-sm text-muted-text leading-relaxed">
-              No. Tajweed refers to the technical rules of correct pronunciation, articulation points, and vowel characteristics. Tarteel describes the commanded manner of reciting the Quran in a measured, distinct, and reflective state as outlined in Quran 73:4.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-2xl glass border border-card-border space-y-2">
-            <h3 className="text-base font-bold text-foreground">Does Tarteel mean reading slowly?</h3>
-            <p className="text-xs sm:text-sm text-muted-text leading-relaxed">
-              No. Tarteel does not simply mean reciting slowly. While measured pacing naturally results from Tarteel, true Tarteel emphasizes reciting without rushing, articulating each letter distinctly, pausing appropriately, and contemplating the meaning of the verses.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-2xl glass border border-card-border space-y-2">
-            <h3 className="text-base font-bold text-foreground">Does the Tarteel app correct Tajweed mistakes?</h3>
-            <p className="text-xs sm:text-sm text-muted-text leading-relaxed">
-              No. While the Tarteel app is an excellent tool for memorization revision, verse tracking, and spotting missed words, it cannot reliably correct Tajweed mistakes. AI speech recognition lacks the nuance to detect subtle throat articulation (Makharij), letter characteristics (Sifat), exact Madd prolongations, or Ghunnah nasalization. Authentic Tajweed correction requires live feedback from a qualified human Quran teacher.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-2xl glass border border-card-border space-y-2">
-            <h3 className="text-base font-bold text-foreground">Is Tajweed important for Quran recitation?</h3>
-            <p className="text-xs sm:text-sm text-muted-text leading-relaxed">
-              Yes. Tajweed preserves the authentic pronunciation of the Quranic text as revealed. Correct application of Tajweed rules prevents mispronunciations that could alter word meanings, ensuring the Quran is recited accurately and respectfully.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-2xl glass border border-card-border space-y-2">
-            <h3 className="text-base font-bold text-foreground">Can I learn Tajweed and Tarteel together?</h3>
-            <p className="text-xs sm:text-sm text-muted-text leading-relaxed">
-              Yes. Students learn Tajweed rules for phonetic accuracy while practicing Tarteel by reciting at a measured pace, avoiding haste, and reflecting on the meaning. A qualified teacher helps align correct pronunciation with deliberate recitation.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-2xl glass border border-card-border space-y-2">
-            <h3 className="text-base font-bold text-foreground">What are the three common speeds of Quran recitation?</h3>
-            <p className="text-xs sm:text-sm text-muted-text leading-relaxed">
-              Classical scholars identify three recognized recitation speeds: Tahqiq (a slow, meticulous pace used primarily for teaching and practice), Tadwir (a moderate, medium pace common in daily prayers), and Hadr (a swift pace used for revision), all of which must strictly maintain proper Tajweed rules.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-2xl glass border border-card-border space-y-2">
-            <h3 className="text-base font-bold text-foreground">What is the difference between Murattal and Mujawwad?</h3>
-            <p className="text-xs sm:text-sm text-muted-text leading-relaxed">
-              Murattal is a straightforward, measured recitation style focused on clear, consistent reading for study and devotion. Mujawwad is an elaborate, melodic style featuring dynamic vocal modulations used in formal gatherings and recitation assemblies. Both styles require strict adherence to Tajweed.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-2xl glass border border-card-border space-y-2">
-            <h3 className="text-base font-bold text-foreground">What is the difference between Tajweed, Tarteel and Tilawah?</h3>
-            <p className="text-xs sm:text-sm text-muted-text leading-relaxed">
-              Tilawah is the general act of reciting the Quran. Tajweed provides the foundational rules for accurate letter pronunciation and phonetic characteristics. Tarteel describes the commanded manner of reciting in a clear, measured, and reflective state.
-            </p>
-          </div>
+          {TARTEEL_VS_TAJWEED_FAQS.map((faq) => (
+            <div key={faq.question} className="p-5 rounded-2xl glass border border-card-border space-y-2">
+              <h3 className="text-base font-bold text-foreground">{faq.question}</h3>
+              <p className="text-xs sm:text-sm text-muted-text leading-relaxed">
+                {faq.answer}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 
       <BlogConversionCTA />
+
+      {/* Author Bio Box */}
+      <section className="not-prose p-6 rounded-3xl glass border border-card-border bg-card/60 shadow-sm space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <span className="text-[11px] font-bold text-primary uppercase tracking-widest block">
+              About the Author
+            </span>
+            <h2 className="text-lg font-bold text-foreground mt-0.5">
+              {TARTEEL_VS_TAJWEED_AUTHOR.name}
+            </h2>
+            <p className="text-xs font-medium text-secondary">
+              {TARTEEL_VS_TAJWEED_AUTHOR.qualification}
+            </p>
+          </div>
+          <Link
+            href={TARTEEL_VS_TAJWEED_AUTHOR.profileUrl}
+            className="inline-flex items-center space-x-1.5 text-xs font-semibold text-primary hover:underline shrink-0"
+          >
+            <span>Meet Our Quran Tutors</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+        <p className="text-xs sm:text-sm text-muted-text leading-relaxed">
+          {TARTEEL_VS_TAJWEED_AUTHOR.bio}
+        </p>
+      </section>
 
       {/* Conclusion & Subtle CTA */}
       <section className="space-y-4 pt-6 border-t border-card-border not-prose">
@@ -5742,7 +5651,7 @@ function ArticleContentTarteelVsTajweed() {
             Improve Your Tajweed with a Qualified Teacher
           </h2>
           <p className="text-xs sm:text-sm text-muted-text max-w-xl mx-auto leading-relaxed">
-            If you want help improving your Quran pronunciation, a qualified Quran teacher can listen to your recitation live, identify Tajweed mistakes, and guide you through consistent, personalized practice.
+            If you want help improving your Quran pronunciation, a qualified Quran teacher can listen to your recitation live, identify Tajweed mistakes, and guide you through consistent, personalized practice. Live 30-to-40-minute 1-on-1 classes on Zoom or Google Meet begin with a 3-day free trial, with <Link href="/pricing" className="text-primary font-semibold hover:underline">monthly plans</Link> of $30, $40, or $50.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <Link
