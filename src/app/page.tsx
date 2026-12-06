@@ -6,6 +6,7 @@ import Hero from '@/components/Hero';
 import MidPageFormSection from '@/components/MidPageFormSection';
 import HowItWorksSection from '@/components/HowItWorksSection';
 import FeaturedCourses from '@/components/FeaturedCourses';
+import LessonVideoGallery from '@/components/LessonVideoGallery';
 import TutorTrustBlock from '@/components/TutorTrustBlock';
 import Testimonials from '@/components/Testimonials';
 import FAQ, { DEFAULT_HOMEPAGE_FAQS } from '@/components/FAQ';
@@ -180,6 +181,9 @@ export default async function HomePage(props: HomePageProps) {
 
         {/* 2. Core Curriculum: Featured Quran Courses (Moved up for immediate discovery) */}
         <FeaturedCourses />
+
+        {/* 2b. Video Gallery: See a lesson before you book */}
+        <LessonVideoGallery />
 
         {/* 3. NEW Trust Block: Meet Our Certified Male & Female Tutors */}
         <TutorTrustBlock />
