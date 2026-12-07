@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -25,7 +25,6 @@ import {
   UserCheck,
   Globe,
   ExternalLink,
-  ChevronDown,
   TreePine,
   GitFork,
   BookText,
@@ -37,13 +36,23 @@ import {
 } from 'lucide-react';
 
 export default function ArticleContentQuranicArabicVsModernStandardArabic() {
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
-
-  const toggleFaq = (index: number) => {
-    setOpenFaq(openFaq === index ? null : index);
-  };
-
   const faqs = [
+    {
+      q: 'Is Quranic Arabic the same as Fusha?',
+      a: 'Quranic Arabic is the classical form of Al-Fusha (formal Arabic), specifically called Fusha al-Turath. Modern Standard Arabic (Fusha al-Asr) is also part of the Fusha family and shares the same core grammar and root system. Because of this shared foundation, Quranic Arabic and Modern Standard Arabic are branches of Fusha rather than separate languages.'
+    },
+    {
+      q: 'Is Quranic Arabic different from normal Arabic?',
+      a: 'Yes, in everyday use. What most people call "normal Arabic" today is either a regional spoken dialect (Ammiya), such as Egyptian, Levantine, or Gulf Arabic, or Modern Standard Arabic used in news and education. Quranic Arabic is Classical Arabic with full vowel markings (Tashkeel) and classical vocabulary, which differs noticeably from spoken street dialects in pronunciation, word choice, and grammar.'
+    },
+    {
+      q: 'Will learning MSA help me understand the Quran?',
+      a: 'Yes, learning Modern Standard Arabic helps because both MSA and Quranic Arabic share the same alphabet, three-letter root system (Sarf), and core grammar (Nahw). However, introductory MSA courses spend significant time on modern conversational and travel vocabulary that never appears in the Quran. If your primary goal is understanding the Quran and daily prayers, studying Quranic Arabic directly is faster and more targeted.'
+    },
+    {
+      q: 'What is Quranic Arabic called?',
+      a: 'Quranic Arabic is most commonly called Classical Arabic, or Al-Fusha in Arabic. Scholars and linguists also refer to it as Fusha al-Turath, meaning the classical heritage form of formal Arabic, to distinguish it from Modern Standard Arabic (Fusha al-Asr) and regional spoken dialects (Ammiya).'
+    },
     {
       q: 'Can I understand the Quran if I learn Modern Standard Arabic on a language app?',
       a: 'Language apps mostly teach MSA mixed with travel vocabulary. You will learn the alphabet and basic pronouns, but you may spend months on phrases that never appear in the Quran (like ordering coffee or booking hotel rooms). A structured 1-on-1 online Arabic course built around Quranic roots, Ayaat, and spiritual vocabulary is substantially more efficient if your primary goal is Quranic comprehension.'
@@ -333,7 +342,7 @@ export default function ArticleContentQuranicArabicVsModernStandardArabic() {
 
         {/* Responsive Comparison Table */}
         <div className="overflow-x-auto my-6 rounded-3xl border border-card-border shadow-sm not-prose bg-card">
-          <table className="w-full text-left border-collapse text-xs sm:text-sm">
+          <table className="w-full min-w-[600px] text-left border-collapse text-xs sm:text-sm">
             <thead>
               <tr className="bg-foreground/[0.04] border-b border-card-border">
                 <th className="p-4 sm:p-5 font-bold text-foreground w-1/4">Feature</th>
@@ -346,6 +355,15 @@ export default function ArticleContentQuranicArabicVsModernStandardArabic() {
               </tr>
             </thead>
             <tbody className="divide-y divide-card-border text-muted-text">
+              <tr className="hover:bg-foreground/[0.01] transition-colors">
+                <td className="p-4 sm:p-5 font-bold text-foreground">Era</td>
+                <td className="p-4 sm:p-5 bg-primary/[0.02]">
+                  7th-century Classical Arabic; preserved unchanged in the Holy Quran and early Islamic texts
+                </td>
+                <td className="p-4 sm:p-5">
+                  Standardized in the 19th–20th centuries from Classical Arabic for contemporary formal use
+                </td>
+              </tr>
               <tr className="hover:bg-foreground/[0.01] transition-colors">
                 <td className="p-4 sm:p-5 font-bold text-foreground">Primary Goal</td>
                 <td className="p-4 sm:p-5 bg-primary/[0.02] text-foreground font-medium">
@@ -380,12 +398,30 @@ export default function ArticleContentQuranicArabicVsModernStandardArabic() {
                 </td>
               </tr>
               <tr className="hover:bg-foreground/[0.01] transition-colors">
-                <td className="p-4 sm:p-5 font-bold text-foreground">Grammar (Nahw &amp; Sarf)</td>
+                <td className="p-4 sm:p-5 font-bold text-foreground">Grammar &amp; Style (Nahw &amp; Sarf)</td>
                 <td className="p-4 sm:p-5 bg-primary/[0.02]">
                   Fuller use of classical rhetorical constructions (<em>Balagha</em>), emphatic particle shifts, and classical dual forms
                 </td>
                 <td className="p-4 sm:p-5">
                   Identical foundational grammar rules, but with simpler, streamlined modern journalistic sentence structures
+                </td>
+              </tr>
+              <tr className="hover:bg-foreground/[0.01] transition-colors">
+                <td className="p-4 sm:p-5 font-bold text-foreground">Where It Is Used</td>
+                <td className="p-4 sm:p-5 bg-primary/[0.02]">
+                  The Holy Quran, Hadith, daily Salah, Friday sermons (Khutbahs), and classical Islamic scholarship
+                </td>
+                <td className="p-4 sm:p-5">
+                  News broadcasts, books, schools, universities, government, and formal speeches across 22 Arab countries
+                </td>
+              </tr>
+              <tr className="hover:bg-foreground/[0.01] transition-colors">
+                <td className="p-4 sm:p-5 font-bold text-foreground">How It Helps With Reading the Quran</td>
+                <td className="p-4 sm:p-5 bg-primary/[0.02]">
+                  Directly builds vocabulary, case-ending awareness, and verse comprehension during <Link href="/courses/quran-reading" className="text-primary font-semibold hover:underline">online Quran reading</Link> and Salah
+                </td>
+                <td className="p-4 sm:p-5">
+                  Develops script fluency, shared grammar, and root recognition, though modern terms differ from Quranic vocabulary
                 </td>
               </tr>
               <tr className="hover:bg-foreground/[0.01] transition-colors">
@@ -709,34 +745,19 @@ export default function ArticleContentQuranicArabicVsModernStandardArabic() {
         </div>
 
         <div className="space-y-4 my-6 not-prose">
-          {faqs.map((faq, idx) => {
-            const isOpen = openFaq === idx;
-            return (
-              <div
-                key={idx}
-                className="rounded-2xl border border-card-border bg-card overflow-hidden shadow-sm transition-all"
-              >
-                <button
-                  type="button"
-                  onClick={() => toggleFaq(idx)}
-                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-bold text-foreground hover:text-primary transition-colors focus:outline-none"
-                  aria-expanded={isOpen}
-                >
-                  <span className="text-sm sm:text-base leading-snug">{faq.q}</span>
-                  <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-muted-text transition-transform duration-200 ${
-                      isOpen ? 'transform rotate-180 text-primary' : ''
-                    }`}
-                  />
-                </button>
-                {isOpen && (
-                  <div className="px-5 pb-5 sm:px-6 sm:pb-6 text-xs sm:text-sm text-muted-text leading-relaxed border-t border-card-border/50 pt-4 bg-muted/10">
-                    <p>{faq.a}</p>
-                  </div>
-                )}
-              </div>
-            );
-          })}
+          {faqs.map((faq, idx) => (
+            <div
+              key={idx}
+              className="rounded-2xl border border-card-border bg-card p-5 sm:p-6 shadow-sm space-y-2.5"
+            >
+              <h3 className="text-sm sm:text-base font-bold text-foreground leading-snug">
+                {faq.q}
+              </h3>
+              <p className="text-xs sm:text-sm text-muted-text leading-relaxed">
+                {faq.a}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 
