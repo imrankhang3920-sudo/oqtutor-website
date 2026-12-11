@@ -33,8 +33,8 @@ const LAST_UPDATED = "November 2026";
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const metaTitle = "Online Quran Classes in USA for Kids & Adults | Free Trial";
-  const metaDescription = "Online Quran classes in the USA for kids & adults. Live one-to-one lessons with certified tutors in your time zone. From $30/month. 3-day free trial.";
+  const metaTitle = "Learn Quran Online in the USA | Live 1-on-1 Tutors – OQTutor";
+  const metaDescription = "Private Quran, Tajweed & Hifz lessons with certified male or female tutors, scheduled in your US time zone. Plans from $30/month. Try 3 days free.";
   
   return {
     title: metaTitle,
